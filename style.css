@@ -1,0 +1,140 @@
+* { margin:0; padding:0; }
+body { 
+    overflow:hidden; 
+    background:#87CEEB;
+    transition: transform 0.05s ease-out; /* 为屏幕震动效果添加过渡 */
+}
+#score { position:fixed; top:15px; right:20px; color:#fff; font-size:24px; text-shadow:0 0 2px #000; z-index:999; }
+#tip { position:fixed; bottom:15px; left:50%; transform:translateX(-50%); color:#fff; font-size:15px; text-shadow:0 0 2px #000; z-index:999; }
+canvas { width:100vw; height:100vh; display:block; cursor: grab; }
+canvas:active { cursor: grabbing; }
+
+/* 伤害覆盖层 */
+#damage-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 0, 0, 0.3);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1500;
+    transition: opacity 0.1s ease-out;
+}
+
+/* 准心样式优化 - 改进为更实用的十字形准心 */
+#crosshair { 
+    position:fixed; 
+    top:50%; 
+    left:50%; 
+    width:20px; 
+    height:20px; 
+    margin-top:-10px; 
+    margin-left:-10px; 
+    pointer-events:none; 
+    z-index:1000;
+}
+
+/* 中心点 */
+#crosshair::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    background-color: white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+/* 水平线 */
+#crosshair::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: white;
+    transform: translateY(-50%);
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+/* 左上角 */
+.crosshair-corner-tl {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid white;
+    border-left: 2px solid white;
+}
+
+/* 右上角 */
+.crosshair-corner-tr {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid white;
+    border-right: 2px solid white;
+}
+
+/* 左下角 */
+.crosshair-corner-bl {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-bottom: 2px solid white;
+    border-left: 2px solid white;
+}
+
+/* 右下角 */
+.crosshair-corner-br {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-bottom: 2px solid white;
+    border-right: 2px solid white;
+}
+
+/* 玩家血量条样式 */
+#player-health {
+    position:fixed;
+    top:15px;
+    left:20px;
+    width:150px;
+    height:20px;
+    background-color:#333;
+    border-radius:10px;
+    padding:2px;
+    z-index:999;
+}
+
+#health-bar {
+    height:100%;
+    width:100%;
+    background-color:green;
+    border-radius:8px;
+    transition:width 0.2s ease;
+}
+
+/* 敌人血量条样式 */
+.enemy-health {
+    position: absolute;
+    width: 40px;
+    height: 6px;
+    background-color: red;
+    border-radius: 3px;
+    z-index: 1000;
+    display: none;
+}

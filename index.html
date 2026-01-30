@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>3D射击游戏（免解锁 不黑屏）</title>
+<!-- 引入外部CSS文件 -->
+<link rel="stylesheet" href="style.css">
+<!-- 引入Three.js库 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+<!-- 开始界面 -->
+<div id="start-screen" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 3000; flex-direction: column; justify-content: center; align-items: center; display: flex;">
+    <h1 style="color: #4CAF50; font-size: 72px; margin-bottom: 30px; text-shadow: 0 0 20px #4CAF50;">3D射击游戏</h1>
+    <p style="color: white; font-size: 24px; margin-bottom: 10px; text-align: center;">WASD移动 | 空格跳跃 | Shift疾跑 | C下蹲</p>
+    <p style="color: white; font-size: 24px; margin-bottom: 40px; text-align: center;">鼠标移动调视角 | 左键射击</p>
+    <button id="start-btn" style="padding: 20px 60px; font-size: 28px; background: #4CAF50; color: white; border: none; border-radius: 15px; cursor: pointer; transition: all 0.3s; box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);">
+        开始游戏
+    </button>
+</div>
+
+<!-- 暂停界面 -->
+<div id="pause-screen" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 2500; flex-direction: column; justify-content: center; align-items: center;">
+    <h1 style="color: #FFC107; font-size: 64px; margin-bottom: 40px; text-shadow: 0 0 10px #FFC107;">游戏暂停</h1>
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+        <button id="resume-btn" style="padding: 15px 40px; font-size: 24px; background: #4CAF50; color: white; border: none; border-radius: 10px; cursor: pointer; transition: background 0.3s;">继续游戏</button>
+        <button id="quit-btn" style="padding: 15px 40px; font-size: 24px; background: #f44336; color: white; border: none; border-radius: 10px; cursor: pointer; transition: background 0.3s;">退出游戏</button>
+    </div>
+</div>
+
+<!-- 伤害覆盖层 -->
+<div id="damage-overlay"></div>
+
+<div id="score">得分：0</div>
+<div id="tip">鼠标移动调视角 | WASD移动 | 空格跳跃 | Shift疾跑 | C下蹲 | 左键射击 | 点击捕获鼠标</div>
+
+<!-- 准心 -->
+<div id="crosshair">
+    <div class="crosshair-corner-tl"></div>
+    <div class="crosshair-corner-tr"></div>
+    <div class="crosshair-corner-bl"></div>
+    <div class="crosshair-corner-br"></div>
+</div>
+
+<!-- 玩家血量显示 -->
+<div id="player-health">
+    <div id="health-bar"></div>
+</div>
+
+<!-- 游戏结束界面 -->
+<div id="game-over-screen" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 2000; flex-direction: column; justify-content: center; align-items: center;">
+    <h1 style="color: #ff4444; font-size: 64px; margin-bottom: 20px; text-shadow: 0 0 10px #ff0000;">游戏结束</h1>
+    <p style="color: white; font-size: 32px; margin-bottom: 30px;">最终得分：<span id="final-score">0</span></p>
+    <button id="restart-btn" style="padding: 15px 40px; font-size: 24px; background: #4CAF50; color: white; border: none; border-radius: 10px; cursor: pointer; transition: background 0.3s;">重新开始</button>
+</div>
+
+<!-- 引入外部JavaScript文件 -->
+<script src="game.js"></script>
+</body>
+</html>
